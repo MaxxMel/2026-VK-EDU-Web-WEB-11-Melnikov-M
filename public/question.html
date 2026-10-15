@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>How to build a moon park? — AskPupkin</title>
+
+    <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom">
+        <div class="container d-flex flex-column flex-xl-row align-items-xl-center gap-3 py-3">
+            <a href="index.html" class="text-decoration-none text-dark">
+                <h1 class="h2 mb-0">AskPupkin</h1>
+            </a>
+
+            <form class="d-flex flex-grow-1 w-100 gap-2" action="index.html" method="get" role="search">
+                <input
+                    class="form-control"
+                    type="search"
+                    name="q"
+                    placeholder="Search"
+                    aria-label="Поиск"
+                >
+
+                <button class="btn btn-outline-success" type="submit">
+                    Search
+                </button>
+            </form>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="ask.html" class="btn btn-success">ASK!</a>
+                <div class="d-flex gap-2">
+                    <a href="login.html">log in</a>
+                    <a href="signup.html">register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container flex-grow-1 py-4">
+        <div class="row g-4">
+            <!-- Вопрос и ответы -->
+            <section class="col-12 col-lg-9">
+                <!-- Основной вопрос -->
+                <article class="border-bottom pb-4 mb-4">
+                    <div class="row g-3">
+                        <!-- Автор и рейтинг -->
+                        <div class="col-auto text-center">
+                            <img
+                                src="static/img/avatar.svg"
+                                alt="Аватар автора вопроса"
+                                class="rounded object-fit-cover mb-2"
+                                width="90"
+                                height="90"
+                            >
+
+                            <div
+                                class="btn-group-vertical d-flex"
+                                role="group"
+                                aria-label="Оценка вопроса"
+                            >
+                                <button
+                                    class="btn btn-sm btn-success"
+                                    type="button"
+                                    aria-label="Поставить лайк"
+                                >
+                                    ▲
+                                </button>
+
+                                <span class="btn btn-sm btn-outline-secondary disabled">
+                                    5
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    type="button"
+                                    aria-label="Поставить дизлайк"
+                                >
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Текст вопроса -->
+                        <div class="col">
+                            <h2>How to build a moon park?</h2>
+
+                            <p>
+                                Guys, I have trouble with a moon park.
+                                I want to build an amazing amusement park,
+                                but I cannot find the black-jack and other
+                                necessary attractions.
+                            </p>
+
+                            <p>
+                                Could somebody explain where I should start
+                                and which technologies I should use?
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-3">
+                                <div>
+                                    <span>Tags:</span>
+                                    <a href="tag.html?tag=black-jack">
+                                        black-jack
+                                    </a>,
+                                    <a href="tag.html?tag=bender">
+                                        bender
+                                    </a>
+                                </div>
+
+                                <time
+                                    class="text-body-secondary"
+                                    datetime="2026-10-15T12:00"
+                                >
+                                    15 October 2026
+                                </time>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <h3 id="answers" class="mb-3">3 Answers</h3>
+
+                <!-- Ответ 1 -->
+                <article class="border border-2 rounded p-3 mb-3">
+                    <div class="row g-3">
+                        <div class="col-auto text-center">
+                            <img
+                                src="static/img/avatar.svg"
+                                alt="Аватар автора ответа"
+                                class="rounded object-fit-cover mb-2"
+                                width="70"
+                                height="70"
+                            >
+
+                            <div
+                                class="btn-group-vertical d-flex"
+                                role="group"
+                                aria-label="Оценка ответа"
+                            >
+                                <button
+                                    class="btn btn-sm btn-outline-success"
+                                    type="button"
+                                >
+                                    ▲
+                                </button>
+
+                                <span class="btn btn-sm btn-outline-secondary disabled">
+                                    5
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    type="button"
+                                >
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <p>
+                                First of all, I would like to give you an
+                                invitation to participate in building the
+                                moon park. You should begin with a clear plan
+                                and divide the project into smaller tasks.
+                            </p>
+
+                            <time
+                                class="d-block text-body-secondary mb-3"
+                                datetime="2026-10-15T13:20"
+                            >
+                                15 October 2026, 13:20
+                            </time>
+
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="correct-answer-1"
+                                    name="correct-answer"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <label
+                                    class="form-check-label fw-bold text-success"
+                                    for="correct-answer-1"
+                                >
+                                    Correct!
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ответ 2 -->
+                <article class="border border-2 rounded p-3 mb-3">
+                    <div class="row g-3">
+                        <div class="col-auto text-center">
+                            <img
+                                src="static/img/avatar.svg"
+                                alt="Аватар автора ответа"
+                                class="rounded object-fit-cover mb-2"
+                                width="70"
+                                height="70"
+                            >
+
+                            <div
+                                class="btn-group-vertical d-flex"
+                                role="group"
+                                aria-label="Оценка ответа"
+                            >
+                                <button
+                                    class="btn btn-sm btn-success"
+                                    type="button"
+                                >
+                                    ▲
+                                </button>
+
+                                <span class="btn btn-sm btn-outline-secondary disabled">
+                                    3
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    type="button"
+                                >
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <p>
+                                You can start by creating a small prototype.
+                                Do not try to build everything at once.
+                                Test each part separately and collect feedback.
+                            </p>
+
+                            <time
+                                class="d-block text-body-secondary mb-3"
+                                datetime="2026-10-15T14:10"
+                            >
+                                15 October 2026, 14:10
+                            </time>
+
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="correct-answer-2"
+                                    name="correct-answer"
+                                    type="checkbox"
+                                >
+
+                                <label
+                                    class="form-check-label"
+                                    for="correct-answer-2"
+                                >
+                                    Correct!
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ответ 3 -->
+                <article class="border border-2 rounded p-3 mb-4">
+                    <div class="row g-3">
+                        <div class="col-auto text-center">
+                            <img
+                                src="static/img/avatar.svg"
+                                alt="Аватар автора ответа"
+                                class="rounded object-fit-cover mb-2"
+                                width="70"
+                                height="70"
+                            >
+
+                            <div
+                                class="btn-group-vertical d-flex"
+                                role="group"
+                                aria-label="Оценка ответа"
+                            >
+                                <button
+                                    class="btn btn-sm btn-outline-success"
+                                    type="button"
+                                >
+                                    ▲
+                                </button>
+
+                                <span class="btn btn-sm btn-outline-secondary disabled">
+                                    1
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-danger"
+                                    type="button"
+                                >
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <p>
+                                Read the documentation, prepare a project
+                                structure and add Bootstrap for the interface.
+                            </p>
+
+                            <time
+                                class="d-block text-body-secondary mb-3"
+                                datetime="2026-10-15T15:00"
+                            >
+                                15 October 2026, 15:00
+                            </time>
+
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="correct-answer-3"
+                                    name="correct-answer"
+                                    type="checkbox"
+                                >
+
+                                <label
+                                    class="form-check-label"
+                                    for="correct-answer-3"
+                                >
+                                    Correct!
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Пагинация ответов -->
+                <nav aria-label="Навигация по ответам">
+                    <ul class="pagination">
+                        <li class="page-item active" aria-current="page">
+                            <a class="page-link" href="question.html?page=1">1</a>
+                        </li>
+
+                        <li class="page-item">
+                            <a class="page-link" href="question.html?page=2">2</a>
+                        </li>
+
+                        <li class="page-item">
+                            <a class="page-link" href="question.html?page=3">3</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Форма нового ответа -->
+                <form class="border-top pt-4 mt-4" action="#" method="post">
+                    <div class="mb-3">
+                        <label for="answer-text" class="form-label fw-bold">
+                            Your answer
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="answer-text"
+                            name="answer"
+                            rows="6"
+                            maxlength="3000"
+                            placeholder="Enter your answer here..."
+                            required
+                        ></textarea>
+
+                        <div class="form-text">
+                            Максимум 3000 символов.
+                        </div>
+
+                        <div class="invalid-feedback">
+                            Введите текст ответа.
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" type="submit">
+                        Answer
+                    </button>
+                </form>
+            </section>
+
+            <!-- Правая колонка -->
+            <aside class="col-12 col-lg-3">
+                <section class="mb-5">
+                    <h2>Popular Tags</h2>
+
+                    <ul class="list-inline fs-5">
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=perl">perl</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=python" class="text-danger">
+                                python
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=technopark">TechnoPark</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=mysql" class="text-danger">
+                                MySQL
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=django" class="text-success">
+                                Django
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="tag.html?tag=mailru">Mail.Ru</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Best Members</h2>
+
+                    <ul class="list-unstyled fs-5">
+                        <li class="mb-2">
+                            <a href="profile.html">Mr. Freeman</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="profile.html">Dr. House</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="profile.html">Bender</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="profile.html">Queen Victoria</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="profile.html">V. Pupkin</a>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="border-top py-3 mt-auto">
+        <div class="container text-body-secondary">
+            © 2026 AskPupkin
+        </div>
+    </footer>
+
+    <script src="static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
