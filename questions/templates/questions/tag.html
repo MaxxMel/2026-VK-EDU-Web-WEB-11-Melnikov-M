@@ -1,0 +1,5 @@
+{% extends 'questions/index.html' %}
+
+{% block title %}Tag: {{ tag_name }} — AskPupkin{% endblock %}
+{% block list_title %}Tag: {{ tag_name }}{% endblock %}
+{% block list_link %}<a href="{% url 'questions:index' %}">All Questions</a>{% endblock %}
