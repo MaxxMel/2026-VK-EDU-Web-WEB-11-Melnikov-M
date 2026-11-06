@@ -1,0 +1,24 @@
+<aside class="col-12 col-lg-3">
+    <section class="mb-5">
+        <h2>Popular Tags</h2>
+        <ul class="list-inline fs-5">
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'perl' %}">perl</a></li>
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'python' %}" class="text-danger">python</a></li>
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'technopark' %}">TechnoPark</a></li>
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'mysql' %}" class="text-danger">MySQL</a></li>
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'django' %}" class="text-success">Django</a></li>
+            <li class="list-inline-item"><a href="{% url 'questions:tag' 'mailru' %}">Mail.Ru</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Best Members</h2>
+        <ul class="list-unstyled fs-5">
+            <li class="mb-2"><a href="{% url 'core:profile' %}">Mr. Freeman</a></li>
+            <li class="mb-2"><a href="{% url 'core:profile' %}">Dr. House</a></li>
+            <li class="mb-2"><a href="{% url 'core:profile' %}">Bender</a></li>
+            <li class="mb-2"><a href="{% url 'core:profile' %}">Queen Victoria</a></li>
+            <li class="mb-2"><a href="{% url 'core:profile' %}">V. Pupkin</a></li>
+        </ul>
+    </section>
+</aside>
