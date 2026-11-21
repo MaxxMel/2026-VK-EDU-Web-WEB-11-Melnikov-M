@@ -2,12 +2,13 @@
 <article class="border border-2 rounded p-3 mb-3">
     <div class="row g-3">
         <div class="col-auto text-center">
-            <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
-            <div class="btn-group-vertical d-flex" role="group" aria-label="Оценка вопроса">
-                <button type="button" class="btn btn-sm btn-outline-success" aria-label="Поставить лайк">▲</button>
-                <span class="btn btn-sm btn-outline-secondary disabled">{{ question.rating }}</span>
-                <button type="button" class="btn btn-sm btn-outline-danger" aria-label="Поставить дизлайк">▼</button>
-            </div>
+            {% if question.author.profile.avatar %}
+                <img src="{{ question.author.profile.avatar.url }}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
+            {% else %}
+                <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
+            {% endif %}
+            {% url 'questions:vote_question' as question_vote_url %}
+            {% include 'questions/includes/vote_buttons.html' with object=question object_type='question' vote_url=question_vote_url %}
         </div>
         <div class="col">
             <h3 class="h4">

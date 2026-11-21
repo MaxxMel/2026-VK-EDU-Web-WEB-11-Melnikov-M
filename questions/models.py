@@ -1,6 +1,8 @@
+import math
+
 from django.contrib.auth.models import User
 from django.db import models
-from django.db.models import Count
+from django.db.models import Count, OuterRef, Subquery
 from django.urls import reverse
 
 
@@ -17,6 +19,20 @@ class Tag(models.Model):
 
 
 class QuestionQuerySet(models.QuerySet):
+    def with_user_vote(self, user):
+        if user is None or not user.is_authenticated:
+            return self.annotate(
+                user_vote=models.Value(
+                    None,
+                    output_field=models.SmallIntegerField(),
+                )
+            )
+        votes = QuestionLike.objects.filter(
+            user=user,
+            question_id=OuterRef('pk'),
+        ).values('value')
+        return self.annotate(user_vote=Subquery(votes[:1]))
+
     def with_list_data(self):
         return (
             self.select_related('author', 'author__profile')
@@ -24,20 +40,25 @@ class QuestionQuerySet(models.QuerySet):
             .annotate(answers_count=Count('answers', distinct=True))
         )
 
-    def new(self):
-        return self.with_list_data().order_by('-created_at')
+    def new(self, user=None):
+        return self.with_list_data().with_user_vote(user).order_by('-created_at')
 
-    def best(self):
-        return self.with_list_data().order_by('-rating', '-created_at')
+    def best(self, user=None):
+        return self.with_list_data().with_user_vote(user).order_by(
+            '-rating',
+            '-created_at',
+        )
 
-    def by_tag(self, tag):
-        return self.with_list_data().filter(tags=tag).order_by('-created_at')
+    def by_tag(self, tag, user=None):
+        return self.with_list_data().with_user_vote(user).filter(
+            tags=tag
+        ).order_by('-created_at')
 
-    def with_details(self):
+    def with_details(self, user=None):
         return self.select_related(
             'author',
             'author__profile',
-        ).prefetch_related('tags')
+        ).prefetch_related('tags').with_user_vote(user)
 
 
 class QuestionManager(models.Manager.from_queryset(QuestionQuerySet)):
@@ -81,8 +102,20 @@ class Question(models.Model):
 
 
 class AnswerQuerySet(models.QuerySet):
-    def with_authors(self):
-        return self.select_related('author', 'author__profile')
+    def with_authors(self, user=None):
+        queryset = self.select_related('author', 'author__profile')
+        if user is None or not user.is_authenticated:
+            return queryset.annotate(
+                user_vote=models.Value(
+                    None,
+                    output_field=models.SmallIntegerField(),
+                )
+            )
+        votes = AnswerLike.objects.filter(
+            user=user,
+            answer_id=OuterRef('pk'),
+        ).values('value')
+        return queryset.annotate(user_vote=Subquery(votes[:1]))
 
 
 class Answer(models.Model):
@@ -118,6 +151,14 @@ class Answer(models.Model):
 
     def __str__(self):
         return f'Ответ #{self.pk} на вопрос #{self.question_id}'
+
+    def get_absolute_url(self, per_page=10):
+        position = self.question.answers.filter(
+            created_at__lte=self.created_at
+        ).count()
+        page_number = max(1, math.ceil(position / per_page))
+        question_url = self.question.get_absolute_url()
+        return f'{question_url}?page={page_number}#answer-{self.pk}'
 
 
 class QuestionLike(models.Model):

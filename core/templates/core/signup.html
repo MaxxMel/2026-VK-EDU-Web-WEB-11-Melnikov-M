@@ -4,48 +4,16 @@
 
 {% block content %}
     <h2 class="mb-4">Registration</h2>
-    <form action="{% url 'core:signup' %}" method="post" enctype="multipart/form-data">
+    <form action="{% url 'core:signup' %}" method="post">
         {% csrf_token %}
-        <div class="row mb-3">
-            <label for="signup-login" class="col-sm-3 col-form-label fw-bold">Login</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="signup-login" name="login" type="text" maxlength="40" autocomplete="username" required>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="email" class="col-sm-3 col-form-label fw-bold">Email</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="nickname" class="col-sm-3 col-form-label fw-bold">Nickname</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="nickname" name="nickname" type="text" maxlength="60" required>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="signup-password" class="col-sm-3 col-form-label fw-bold">Password</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="signup-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="password-repeat" class="col-sm-3 col-form-label fw-bold">Repeat password</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="password-repeat" name="password_repeat" type="password" autocomplete="new-password" required>
-            </div>
-        </div>
-        <div class="row mb-4">
-            <label for="avatar" class="col-sm-3 col-form-label fw-bold">Avatar</label>
-            <div class="col-sm-9">
-                <input class="form-control" id="avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
-            </div>
-        </div>
-        <div class="row">
-            <div class="offset-sm-3 col-sm-9">
-                <button class="btn btn-success" type="submit">Register</button>
-            </div>
-        </div>
+        {% for error in form.non_field_errors %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endfor %}
+        {% include 'core/includes/form_field.html' with field=form.username %}
+        {% include 'core/includes/form_field.html' with field=form.email %}
+        {% include 'core/includes/form_field.html' with field=form.first_name %}
+        {% include 'core/includes/form_field.html' with field=form.password1 %}
+        {% include 'core/includes/form_field.html' with field=form.password2 %}
+        <button class="btn btn-success" type="submit">Register</button>
     </form>
 {% endblock %}

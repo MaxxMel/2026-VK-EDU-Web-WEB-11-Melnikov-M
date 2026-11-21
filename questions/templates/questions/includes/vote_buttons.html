@@ -1,0 +1,26 @@
+<div class="btn-group-vertical d-flex" role="group" aria-label="Оценка">
+    <button
+        type="button"
+        class="btn btn-sm btn-outline-success js-vote"
+        data-url="{{ vote_url }}"
+        data-object-type="{{ object_type }}"
+        data-object-id="{{ object.id }}"
+        data-value="1"
+        title="{% if not request.user.is_authenticated %}Войдите, чтобы проголосовать{% elif object.user_vote %}Вы уже оценили эту запись{% else %}Поставить лайк{% endif %}"
+        {% if not request.user.is_authenticated or object.user_vote %}disabled{% endif %}
+    >▲</button>
+    <span
+        class="btn btn-sm btn-outline-secondary disabled"
+        id="{{ object_type }}-rating-{{ object.id }}"
+    >{{ object.rating }}</span>
+    <button
+        type="button"
+        class="btn btn-sm btn-outline-danger js-vote"
+        data-url="{{ vote_url }}"
+        data-object-type="{{ object_type }}"
+        data-object-id="{{ object.id }}"
+        data-value="-1"
+        title="{% if not request.user.is_authenticated %}Войдите, чтобы проголосовать{% elif object.user_vote %}Вы уже оценили эту запись{% else %}Поставить дизлайк{% endif %}"
+        {% if not request.user.is_authenticated or object.user_vote %}disabled{% endif %}
+    >▼</button>
+</div>
