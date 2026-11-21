@@ -19,8 +19,10 @@
                 <p>{{ question.text }}</p>
                 <div>
                     <span>Tags:</span>
-                    {% for tag in question.tags %}
-                        <a href="{% url 'questions:tag' tag %}">{{ tag }}</a>{% if not forloop.last %}, {% endif %}
+                    {% for tag in question.tags.all %}
+                        <a href="{% url 'questions:tag' tag.name %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        нет тегов
                     {% endfor %}
                 </div>
             </div>
@@ -50,6 +52,10 @@
                 </div>
             </div>
         </article>
+    {% empty %}
+        <div class="alert alert-info">
+            Пока нет ни одного ответа к этому вопросу.
+        </div>
     {% endfor %}
 
     {% include 'questions/includes/paginator.html' %}

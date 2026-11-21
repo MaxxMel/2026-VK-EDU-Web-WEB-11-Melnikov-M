@@ -1,102 +1,33 @@
-from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
-
-def paginate(objects_list, request, per_page=10):
-    paginator = Paginator(objects_list, per_page)
-    page_number = request.GET.get('page', 1)
-
-    try:
-        page = paginator.page(page_number)
-    except PageNotAnInteger:
-        page = paginator.page(1)
-    except EmptyPage:
-        page = paginator.page(paginator.num_pages)
-
-    return page
-
-
-def make_questions():
-    tags = [
-        ['python', 'django'],
-        ['html', 'bootstrap'],
-        ['black-jack', 'bender'],
-    ]
-    questions = []
-
-    for question_id in range(1, 31):
-        questions.append({
-            'id': question_id,
-            'title': f'How to solve problem #{question_id}?',
-            'text': (
-                'This is sample question text. It will be replaced with '
-                'data from the database in the next homework.'
-            ),
-            'rating': 31 - question_id,
-            'answers_count': question_id % 7,
-            'tags': tags[(question_id - 1) % len(tags)],
-        })
-
-    return questions
+from .models import Question, Tag
+from .utils import paginate
 
 
 def index(request):
-    page = paginate(make_questions(), request)
+    page = paginate(Question.objects.new(), request)
     return render(request, 'questions/index.html', {'page_obj': page})
 
 
 def hot(request):
-    questions = sorted(
-        make_questions(),
-        key=lambda question: question['rating'],
-        reverse=True,
-    )
-    page = paginate(questions, request)
+    page = paginate(Question.objects.best(), request)
     return render(request, 'questions/hot.html', {'page_obj': page})
 
 
 def tag(request, tag_name):
-    questions = [
-        question for question in make_questions()
-        if tag_name.lower() in question['tags']
-    ]
-    page = paginate(questions, request)
-    return render(
-        request,
-        'questions/tag.html',
-        {'page_obj': page, 'tag_name': tag_name},
-    )
+    tag_object = get_object_or_404(Tag, name__iexact=tag_name)
+    page = paginate(Question.objects.by_tag(tag_object), request)
+    context = {'page_obj': page, 'tag_name': tag_object.name}
+    return render(request, 'questions/tag.html', context)
 
 
 def question(request, question_id):
-    question_data = next(
-        (
-            item for item in make_questions()
-            if item['id'] == question_id
-        ),
-        {
-            'id': question_id,
-            'title': f'Question #{question_id}',
-            'text': 'This is a sample question.',
-            'rating': 5,
-            'tags': ['python', 'django'],
-        },
+    question_data = get_object_or_404(
+        Question.objects.with_details(), pk=question_id
     )
-    answers = [
-        {
-            'id': answer_id,
-            'text': f'Sample answer #{answer_id} for this question.',
-            'rating': 11 - answer_id,
-            'is_correct': answer_id == 1,
-        }
-        for answer_id in range(1, 24)
-    ]
-    page = paginate(answers, request)
-    return render(
-        request,
-        'questions/question.html',
-        {'question': question_data, 'page_obj': page},
-    )
+    page = paginate(question_data.answers.with_authors(), request)
+    context = {'question': question_data, 'page_obj': page}
+    return render(request, 'questions/question.html', context)
 
 
 def ask(request):

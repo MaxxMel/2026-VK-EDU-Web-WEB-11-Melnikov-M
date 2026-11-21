@@ -11,17 +11,19 @@
         </div>
         <div class="col">
             <h3 class="h4">
-                <a href="{% url 'questions:question' question.id %}">{{ question.title }}</a>
+                <a href="{{ question.get_absolute_url }}">{{ question.title }}</a>
             </h3>
             <p>{{ question.text }}</p>
             <div class="d-flex flex-wrap align-items-center gap-3">
-                <a href="{% url 'questions:question' question.id %}#answers">
+                <a href="{{ question.get_absolute_url }}#answers">
                     Answers ({{ question.answers_count }})
                 </a>
                 <div>
                     <span>Tags:</span>
-                    {% for tag in question.tags %}
-                        <a href="{% url 'questions:tag' tag %}">{{ tag }}</a>{% if not forloop.last %}, {% endif %}
+                    {% for tag in question.tags.all %}
+                        <a href="{% url 'questions:tag' tag.name %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        нет тегов
                     {% endfor %}
                 </div>
             </div>
