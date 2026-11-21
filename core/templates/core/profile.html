@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Settings — AskPupkin{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">Settings: Dr. Pepper</h2>
+    <form action="{% url 'core:profile' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row mb-3">
+            <label for="profile-login" class="col-sm-3 col-form-label fw-bold">Login</label>
+            <div class="col-sm-9">
+                <input class="form-control" id="profile-login" name="login" type="text" value="dr_pepper" maxlength="40" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="profile-email" class="col-sm-3 col-form-label fw-bold">Email</label>
+            <div class="col-sm-9">
+                <input class="form-control" id="profile-email" name="email" type="email" value="pepper@example.com" required>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <label for="profile-nickname" class="col-sm-3 col-form-label fw-bold">Nickname</label>
+            <div class="col-sm-9">
+                <input class="form-control" id="profile-nickname" name="nickname" type="text" value="Dr. Pepper" maxlength="60" required>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <span class="col-sm-3 fw-bold">Avatar</span>
+            <div class="col-sm-9">
+                <img src="{% static 'img/avatar.svg' %}" alt="Текущий аватар" class="d-block rounded object-fit-cover mb-3" width="120" height="120">
+                <label for="profile-avatar" class="form-label">Загрузить новый аватар</label>
+                <input class="form-control" id="profile-avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+        </div>
+        <div class="row">
+            <div class="offset-sm-3 col-sm-9">
+                <button class="btn btn-success" type="submit">Save</button>
+            </div>
+        </div>
+    </form>
+{% endblock %}

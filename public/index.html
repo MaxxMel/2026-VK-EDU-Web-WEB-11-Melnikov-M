@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AskPupkin</title>
+
+    <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom">
+        <div class="container d-flex flex-column flex-xl-row align-items-xl-center gap-3 py-3">
+            <a href="index.html" class="text-decoration-none text-dark">
+                <h1 class="h2 mb-0">AskPupkin</h1>
+            </a>
+
+            <form class="d-flex flex-grow-1 w-100 gap-2" action="index.html" method="get" role="search">
+                <input class="form-control" type="search" name="q" placeholder="Search" aria-label="Поиск">
+            </form>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="ask.html" class="btn btn-success">ASK!</a>
+                <div class="d-flex gap-2">
+                    <a href="login.html">log in</a>
+                    <a href="signup.html">register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<main class="container flex-grow-1 py-4">
+    <div class="row g-4">
+        <!-- Основная колонка -->
+        <section class="col-12 col-lg-9">
+            <!-- Заголовок списка -->
+            <div class="d-flex align-items-baseline gap-3 mb-4">
+                <h2 class="mb-0">New Questions</h2>
+                <a href="hot.html">Hot Questions</a>
+            </div>
+
+            <!-- Вопрос 1 -->
+            <article class="border border-2 rounded p-3 mb-3">
+                <div class="row g-3">
+                    <!-- Аватар и рейтинг -->
+                    <div class="col-auto text-center">
+                        <img
+                            src="static/img/avatar.svg"
+                            alt="Аватар автора"
+                            class="rounded object-fit-cover mb-2"
+                            width="80"
+                            height="80"
+                        >
+
+                        <div
+                            class="btn-group-vertical d-flex"
+                            role="group"
+                            aria-label="Оценка вопроса"
+                        >
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-success"
+                                aria-label="Поставить лайк"
+                            >
+                                ▲
+                            </button>
+
+                            <span class="btn btn-sm btn-outline-secondary disabled">
+                                5
+                            </span>
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                aria-label="Поставить дизлайк"
+                            >
+                                ▼
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Содержимое вопроса -->
+                    <div class="col">
+                        <h3 class="h4">
+                            <a href="question.html">
+                                How to build a moon park?
+                            </a>
+                        </h3>
+
+                        <p>
+                            Guys, I have trouble with a moon park.
+                            Can't find the black-jack and other attractions.
+                        </p>
+
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <a href="question.html#answers">
+                                Answers (3)
+                            </a>
+
+                            <div>
+                                <span>Tags:</span>
+                                <a href="tag.html?tag=black-jack">black-jack</a>,
+                                <a href="tag.html?tag=bender">bender</a>
+                            </div>
+
+                            <time
+                                class="text-body-secondary"
+                                datetime="2026-10-15T15:00"
+                            >
+                                15 October 2026
+                            </time>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Вопрос 2 -->
+            <article class="border border-2 rounded p-3 mb-3">
+                <div class="row g-3">
+                    <div class="col-auto text-center">
+                        <img
+                            src="static/img/avatar.svg"
+                            alt="Аватар автора"
+                            class="rounded object-fit-cover mb-2"
+                            width="80"
+                            height="80"
+                        >
+
+                        <div
+                            class="btn-group-vertical d-flex"
+                            role="group"
+                            aria-label="Оценка вопроса"
+                        >
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-success"
+                                aria-label="Поставить лайк"
+                            >
+                                ▲
+                            </button>
+
+                            <span class="btn btn-sm btn-outline-secondary disabled">
+                                3
+                            </span>
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                aria-label="Поставить дизлайк"
+                            >
+                                ▼
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <h3 class="h4">
+                            <a href="question.html">
+                                How to create a Django project?
+                            </a>
+                        </h3>
+
+                        <p>
+                            I am trying to create my first Django project,
+                            but I don't understand how to configure it.
+                        </p>
+
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <a href="question.html#answers">
+                                Answers (5)
+                            </a>
+
+                            <div>
+                                <span>Tags:</span>
+                                <a href="tag.html?tag=python">python</a>,
+                                <a href="tag.html?tag=django">django</a>
+                            </div>
+
+                            <time
+                                class="text-body-secondary"
+                                datetime="2026-10-14T18:30"
+                            >
+                                14 October 2026
+                            </time>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Вопрос 3 -->
+            <article class="border border-2 rounded p-3 mb-4">
+                <div class="row g-3">
+                    <div class="col-auto text-center">
+                        <img
+                            src="static/img/avatar.svg"
+                            alt="Аватар автора"
+                            class="rounded object-fit-cover mb-2"
+                            width="80"
+                            height="80"
+                        >
+
+                        <div
+                            class="btn-group-vertical d-flex"
+                            role="group"
+                            aria-label="Оценка вопроса"
+                        >
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-success"
+                                aria-label="Поставить лайк"
+                            >
+                                ▲
+                            </button>
+
+                            <span class="btn btn-sm btn-outline-secondary disabled">
+                                −2
+                            </span>
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-danger"
+                                aria-label="Поставить дизлайк"
+                            >
+                                ▼
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <h3 class="h4">
+                            <a href="question.html">
+                                Why doesn't my HTML page work?
+                            </a>
+                        </h3>
+
+                        <p>
+                            The page opens in the browser, but Bootstrap
+                            styles are not applied to its elements.
+                        </p>
+
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <a href="question.html#answers">
+                                Answers (2)
+                            </a>
+
+                            <div>
+                                <span>Tags:</span>
+                                <a href="tag.html?tag=html">html</a>,
+                                <a href="tag.html?tag=bootstrap">bootstrap</a>
+                            </div>
+
+                            <time
+                                class="text-body-secondary"
+                                datetime="2026-10-13T12:15"
+                            >
+                                13 October 2026
+                            </time>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Пагинация -->
+            <nav aria-label="Навигация по страницам">
+                <ul class="pagination">
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="index.html?page=1">1</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="index.html?page=2">2</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="index.html?page=3">3</a>
+                    </li>
+
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="index.html?page=53">53</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Правая колонка -->
+        <aside class="col-12 col-lg-3">
+            <section class="mb-5">
+                <h2>Popular Tags</h2>
+
+                <ul class="list-inline fs-5">
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=perl">perl</a>
+                    </li>
+
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=python" class="text-danger">
+                            python
+                        </a>
+                    </li>
+
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=technopark">TechnoPark</a>
+                    </li>
+
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=mysql" class="text-danger">
+                            MySQL
+                        </a>
+                    </li>
+
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=django" class="text-success">
+                            Django
+                        </a>
+                    </li>
+
+                    <li class="list-inline-item">
+                        <a href="tag.html?tag=mailru">Mail.Ru</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Best Members</h2>
+
+                <ul class="list-unstyled fs-5">
+                    <li class="mb-2">
+                        <a href="profile.html">Mr. Freeman</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="profile.html">Dr. House</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="profile.html">Bender</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="profile.html">Queen Victoria</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="profile.html">V. Pupkin</a>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+</main>
+
+    <footer class="border-top py-3 mt-auto">
+        <div class="container text-body-secondary">© 2026 AskPupkin</div>
+    </footer>
+
+    <script src="static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

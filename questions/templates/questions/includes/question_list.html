@@ -1,0 +1,7 @@
+{% for question in page_obj %}
+    {% include 'questions/includes/question_card.html' %}
+{% empty %}
+    <div class="alert alert-info">Пока нет ни одного вопроса.</div>
+{% endfor %}
+
+{% include 'questions/includes/paginator.html' %}

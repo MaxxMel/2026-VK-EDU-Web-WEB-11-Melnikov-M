@@ -1,0 +1,32 @@
+{% load static %}
+<article class="border border-2 rounded p-3 mb-3">
+    <div class="row g-3">
+        <div class="col-auto text-center">
+            <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
+            <div class="btn-group-vertical d-flex" role="group" aria-label="Оценка вопроса">
+                <button type="button" class="btn btn-sm btn-outline-success" aria-label="Поставить лайк">▲</button>
+                <span class="btn btn-sm btn-outline-secondary disabled">{{ question.rating }}</span>
+                <button type="button" class="btn btn-sm btn-outline-danger" aria-label="Поставить дизлайк">▼</button>
+            </div>
+        </div>
+        <div class="col">
+            <h3 class="h4">
+                <a href="{{ question.get_absolute_url }}">{{ question.title }}</a>
+            </h3>
+            <p>{{ question.text }}</p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="{{ question.get_absolute_url }}#answers">
+                    Answers ({{ question.answers_count }})
+                </a>
+                <div>
+                    <span>Tags:</span>
+                    {% for tag in question.tags.all %}
+                        <a href="{% url 'questions:tag' tag.name %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        нет тегов
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
