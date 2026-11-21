@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ question.title }} — AskPupkin{% endblock %}
+
+{% block content %}
+    <article class="border-bottom pb-4 mb-4">
+        <div class="row g-3">
+            <div class="col-auto text-center">
+                {% if question.author.profile.avatar %}
+                    <img src="{{ question.author.profile.avatar.url }}" alt="Аватар автора вопроса" class="rounded object-fit-cover mb-2" width="90" height="90">
+                {% else %}
+                    <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора вопроса" class="rounded object-fit-cover mb-2" width="90" height="90">
+                {% endif %}
+                {% url 'questions:vote_question' as question_vote_url %}
+                {% include 'questions/includes/vote_buttons.html' with object=question object_type='question' vote_url=question_vote_url %}
+            </div>
+            <div class="col">
+                <h2>{{ question.title }}</h2>
+                <p>{{ question.text }}</p>
+                <div>
+                    <span>Tags:</span>
+                    {% for tag in question.tags.all %}
+                        <a href="{% url 'questions:tag' tag.name %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        нет тегов
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <h3 id="answers" class="mb-3">{{ page_obj.paginator.count }} Answers</h3>
+    {% for answer in page_obj %}
+        <article class="border border-2 rounded p-3 mb-3" id="answer-{{ answer.id }}">
+            <div class="row g-3">
+                <div class="col-auto text-center">
+                    {% if answer.author.profile.avatar %}
+                        <img src="{{ answer.author.profile.avatar.url }}" alt="Аватар автора ответа" class="rounded object-fit-cover mb-2" width="70" height="70">
+                    {% else %}
+                        <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора ответа" class="rounded object-fit-cover mb-2" width="70" height="70">
+                    {% endif %}
+                    {% url 'questions:vote_answer' as answer_vote_url %}
+                    {% include 'questions/includes/vote_buttons.html' with object=answer object_type='answer' vote_url=answer_vote_url %}
+                </div>
+                <div class="col">
+                    <p>{{ answer.text }}</p>
+                    {% if answer.is_correct %}
+                        <span class="badge text-bg-success js-correct-label">Correct!</span>
+                    {% elif question.author_id == request.user.id %}
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-success js-correct"
+                            data-url="{% url 'questions:mark_correct' %}"
+                            data-question-id="{{ question.id }}"
+                            data-answer-id="{{ answer.id }}"
+                        >Mark as correct</button>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="alert alert-info">
+            Пока нет ни одного ответа к этому вопросу.
+        </div>
+    {% endfor %}
+
+    {% include 'questions/includes/paginator.html' %}
+
+    {% if request.user.is_authenticated %}
+        <form class="border-top pt-4 mt-4" action="{% url 'questions:question' question.id %}" method="post">
+            {% csrf_token %}
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endfor %}
+            {% include 'core/includes/form_field.html' with field=form.text %}
+            <button class="btn btn-success" type="submit">Answer</button>
+        </form>
+    {% else %}
+        <div class="alert alert-secondary mt-4" title="Войдите, чтобы ответить">
+            <a href="{% url 'core:login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>,
+            чтобы добавить ответ.
+        </div>
+    {% endif %}
+{% endblock %}

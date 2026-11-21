@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}New Question — AskPupkin{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">New Question</h2>
+    <form action="{% url 'questions:ask' %}" method="post">
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endfor %}
+        {% include 'core/includes/form_field.html' with field=form.title %}
+        {% include 'core/includes/form_field.html' with field=form.text %}
+        {% include 'core/includes/form_field.html' with field=form.tags %}
+        <button class="btn btn-success" type="submit">Ask!</button>
+    </form>
+{% endblock %}

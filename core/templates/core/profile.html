@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Settings — AskPupkin{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">Settings: {{ request.user.username }}</h2>
+    <form action="{% url 'core:profile' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endfor %}
+        <div class="mb-4">
+            {% if request.user.profile.avatar %}
+                <img src="{{ request.user.profile.avatar.url }}" alt="Текущий аватар" class="d-block rounded object-fit-cover mb-3" width="120" height="120">
+            {% else %}
+                <img src="{% static 'img/avatar.svg' %}" alt="Аватар не загружен" class="d-block rounded object-fit-cover mb-3" width="120" height="120">
+            {% endif %}
+        </div>
+        {% include 'core/includes/form_field.html' with field=form.email %}
+        {% include 'core/includes/form_field.html' with field=form.nickname %}
+        {% include 'core/includes/form_field.html' with field=form.avatar %}
+        <button class="btn btn-success" type="submit">Save</button>
+    </form>
+{% endblock %}

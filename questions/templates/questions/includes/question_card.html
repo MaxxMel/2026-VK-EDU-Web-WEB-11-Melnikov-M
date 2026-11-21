@@ -1,0 +1,33 @@
+{% load static %}
+<article class="border border-2 rounded p-3 mb-3">
+    <div class="row g-3">
+        <div class="col-auto text-center">
+            {% if question.author.profile.avatar %}
+                <img src="{{ question.author.profile.avatar.url }}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
+            {% else %}
+                <img src="{% static 'img/avatar.svg' %}" alt="Аватар автора" class="rounded object-fit-cover mb-2" width="80" height="80">
+            {% endif %}
+            {% url 'questions:vote_question' as question_vote_url %}
+            {% include 'questions/includes/vote_buttons.html' with object=question object_type='question' vote_url=question_vote_url %}
+        </div>
+        <div class="col">
+            <h3 class="h4">
+                <a href="{{ question.get_absolute_url }}">{{ question.title }}</a>
+            </h3>
+            <p>{{ question.text }}</p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="{{ question.get_absolute_url }}#answers">
+                    Answers ({{ question.answers_count }})
+                </a>
+                <div>
+                    <span>Tags:</span>
+                    {% for tag in question.tags.all %}
+                        <a href="{% url 'questions:tag' tag.name %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        нет тегов
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
